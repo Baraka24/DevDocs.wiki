@@ -7,5 +7,9 @@
 * Cherry-pick:
 `git cherry-pick -x CommitID`
 
+* Resolve conflicts if there is then: `git add .`
+
+*Terminate: `git cherry-pick --continue`
+
 * Push your branch and create a MR:
 `git push -u origin branchname`
