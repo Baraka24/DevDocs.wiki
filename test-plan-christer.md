@@ -1,12 +1,5 @@
 # **Issue #1031 - Cypht Webmail Test Plan Summary**
 
-## **Environment**  
-| Environment Component      | Details                             |
-|----------------------------|-------------------------------------|
-| **PC**                     | Windows                             |
-
----
-
 ## **IMAP/SMTP**  
 
 ### **Verified**  
