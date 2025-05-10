@@ -1,10 +1,13 @@
-# **Issue #1031 - Cypht Webmail Test Plan Summary**
+# **Issue [#1031](https://github.com/cypht-org/cypht/issues/1031)**
 
-## **IMAP/SMTP**  
+## **Tested on**  
+**Date:** 2025-04-24 
 
-### **Verified**  
+# **IMAP/SMTP** 
 
-#### **Identity**
+## **Features Tested**
+
+### **Identity**
 | Feature                    | Status   | Testing Environment             | Notes                                         |
 |----------------------------|----------|---------------------------------|-----------------------------------------------|
 |  Create Identity           | ✅ Works perfectly        | PC: Windows                       |                                               |
@@ -13,14 +16,61 @@
 |  Delete aliases            | ✅ Functional            | PC: Windows                       |                                               |
 |  Delete Identity           | ✅ Fully operational     | PC: Windows                       |                                               |
 
-#### **Folders**
+### **Folders**
+| Feature                    | Status   | Testing Environment             | Notes                                         |
+|----------------------------|----------|---------------------------------|-----------------------------------------------|
+|  Create folder             | ❌ Not totally functional        | PC: Windows, Ubuntu, Debian                       |Creating a folder and its subfolder works, but creating a subfolder within that subfolder fails.                                               |
+|  Rename folder             | ✅ Functional         | PC: Windows, Ubuntu, Debian                       |
+|  Delete folder             | ❌ Not totally functional           | PC: Windows, Ubuntu, Debian                       |Deleting a folder containing a subfolder does not work
+
+### **Emails**
+| Feature                    | Status   | Testing Environment             | Notes                                         |
+|----------------------------|----------|---------------------------------|-----------------------------------------------|
+|  Send email (if identity exists)  | ✅ Works perfectly        | PC: Windows                       |                                               |
+|  Save draft                | ✅ Functional            | PC: Windows                       |                                               |
+|  Receive emails            | ✅ Functional            | PC: Windows                       |                                               |
+|  Mark as read              | ✅ Works as expected     | PC: Windows                       |                                               |
+|   **FORWARD EDIT AS NEW MESSAGE**             | ✅ Works as expected | PC: Windows, Ubuntu, Debian                       | Works, but if **there is an attached file added, make sure to change the ownership of attachments folder to www-data user recursively:** `sudo chown -R www-data /pathToAttachmentsFolder/`                 |
+|  **FORWARD AS MESSAGE ATTACHMENT**       | ✅ Works as expected | PC: Windows, Ubuntu, Debian                       |**Make sure to change the ownership of attachments folder to www-data user recursively:** `sudo chown -R www-data /pathToAttachmentsFolder/`.                  |
+|  **Compose and Attach File**             |✅ Works as expected     | PC: Windows, Ubuntu, Debian                      |**Make sure to change the ownership of attachments folder to www-data user recursively:** `sudo chown -R www-data /pathToAttachmentsFolder/`.                                              |
+|  Add to block list(Block sender)         |  ❌ Not totally functional            | PC: Windows                       |  For email server that supports *Sieve*, opening a message, in the headers section try to click "Block Sender"                                           |
+|  Screen email (Dislike email)     | ❌ Not totally functional            | PC: Windows                       |  |
+
+### **Quota**
+| Feature                    | Status   | Testing Environment             | Notes                                         |
+|----------------------------|----------|---------------------------------|-----------------------------------------------|
+|  Add quota                 | ✅ Functional            | PC: Windows                       |                                               |
+|  Edit quota                | ✅ Functional            | PC: Windows                       |                                               |
+|  Quota in action           | ✅ Works as expected     | PC: Windows                       |                                               |
+
+### **Block List**
+| Feature                    | Status   | Testing Environment             | Notes                                         |
+|----------------------------|----------|---------------------------------|-----------------------------------------------|
+|  **Access Block List Page**  | ❌ Not totally functional | PC: Windows                       | In **Settings -> General**, enable the Sieve filter. Navigate to the **Block List** under the **Settings** tab in the sidebar menu. This results in an error: **Request failed with status: 500**.               |
+|  **Access Block List Page**  | ✅ Functional | PC: Ubuntu, Server: Debian                     |                |
+
+
+# **JMAP/SMTP**  
+
+## **Features Tested**
+
+### **Identity**
+| Feature                    | Status   | Testing Environment             | Notes                                         |
+|----------------------------|----------|---------------------------------|-----------------------------------------------|
+|  Create Identity           | ✅ Works perfectly        | PC: Windows                       |                                               |
+|  Edit Identity             | ✅ Functional            | PC: Windows                       |                                               |
+|  Add aliases               | ✅ Functional            | PC: Windows                       |                                               |
+|  Delete aliases            | ✅ Functional            | PC: Windows                       |                                               |
+|  Delete Identity           | ✅ Fully operational     | PC: Windows                       |                                               |
+
+### **Folders**
 | Feature                    | Status   | Testing Environment             | Notes                                         |
 |----------------------------|----------|---------------------------------|-----------------------------------------------|
 |  Create folder             | ✅ Works perfectly        | PC: Windows                       |                                               |
 |  Rename folder             | ✅ Functional            | PC: Windows                       |                                               |
 |  Delete folder             | ✅ Fully operational     | PC: Windows                       |                                               |
 
-#### **Emails**
+### **Emails**
 | Feature                    | Status   | Testing Environment             | Notes                                         |
 |----------------------------|----------|---------------------------------|-----------------------------------------------|
 |  Send email (if identity exists)  | ✅ Works perfectly        | PC: Windows                       |                                               |
@@ -32,111 +82,51 @@
 |  Create folder             | ✅ Works as expected     | PC: Windows                       |                                               |
 |  Add to block list         | ✅ Functional            | PC: Windows                       |                                               |
 
-#### **Quota**
+### **Quota**
 | Feature                    | Status   | Testing Environment             | Notes                                         |
 |----------------------------|----------|---------------------------------|-----------------------------------------------|
 |  Add quota                 | ✅ Functional            | PC: Windows                       |                                               |
 |  Edit quota                | ✅ Functional            | PC: Windows                       |                                               |
 |  Quota in action           | ✅ Works as expected     | PC: Windows                       |                                               |
 
-#### **Block List**
+### **Block List**
 | Feature                    | Status   | Testing Environment             | Notes                                         |
 |----------------------------|----------|---------------------------------|-----------------------------------------------|
 |  Access to Block List page | ❌ Issue: 500 Internal Server Error | PC: Windows                       | Concern: Block list page error               |
 
-### **Concerns**
-- **Forward email**: Not totally functional.
-- **Attachment handling**: Not totally functional.
-- **Access to Block List page**: Returns a "500 Internal Server Error" in logs.
 
-### **Work Fine**
-- Create Identity
-- Edit Identity
-- Add aliases
-- Delete aliases
-- Delete Identity
-- Create folder
-- Rename folder
-- Delete folder
-- Send email (if identity exists)
-- Save draft
-- Receive emails
-- Mark as read
-- Forward email (partially functional)
-- Attachment handling (partially functional)
-- Create folder
-- Add to block list
-- Quota
+# **EWS**
+
+## **Features Tested**  
+
+### **Email & Folder Management**  
+| Feature                               | Status   | Testing Environment             | Notes                                         |
+|---------------------------------------|----------|---------------------------------|-----------------------------------------------|
+|  Sending, Receiving                 | ✅ Works perfectly                              | Browser: Brave <br> OS: Debian, Ubuntu | <code style="color : Green">text</code>                                              |
+|  Folder management                  | ✅ Includes create, delete, rename, remove, update | Browser: Brave <br> OS: Debian, Ubuntu |                                               |
+|  Receiving with attachments         | ✅ Attachments are downloadable                 | Browser: Brave <br> OS: Debian, Ubuntu |                                               |
+|  **Compose and Attach File**           | ✅ Works perfectly                              | Browser: Brave <br> OS: Debian, Ubuntu | **Make sure to change the ownership of attachments folder to www-data user recursively:** `sudo chown -R www-data /pathToAttachmentsFolder/`.                                              |
+|  Forwarding                         | ✅ Standard forwarding works                   | Browser: Brave <br> OS: Debian, Ubuntu |                                               |
+|  Forwarding with attachments **FORWARD EDIT AS NEW MESSAGE**        | ✅ Functional                             | Browser: Brave <br> OS: Debian, Ubuntu | Works, but if **there is an attached file added, make sure to change the ownership of attachments folder to www-data user recursively:** `sudo chown -R www-data /pathToAttachmentsFolder/`                                              |
+|  Forwarding as attachment **FORWARD AS MESSAGE ATTACHMENT**          | ✅ Works perfectly                              | Browser: Brave <br> OS: Debian, Ubuntu | **Make sure to change the ownership of attachments folder to www-data user recursively:** `sudo chown -R www-data /pathToAttachmentsFolder/`.                                              |
+|  Deleting                           | ✅ Successful                                  | Browser: Brave <br> OS: Debian, Ubuntu |                                               |
+|  Move                               | ❌ Not totally functional                          | Browser: Brave <br> OS: Debian, Ubuntu |  Opening the desired message to move, click on move link... select the destination folder does not move                                             |
+|  Read/Unread                        | ✅ Functional                                  | Browser: Brave <br> OS: Debian, Ubuntu |                                               |
+|  Flag/Unflag                        | ✅ Works without issues                        | Browser: Brave <br> OS: Debian, Ubuntu |                                               |
+|  Search                             | ✅ Efficient                                   | Browser: Brave <br> OS: Debian, Ubuntu |                                               |
+|  Auto-save as draft (compose page)  | ✅ Functional                                  | Browser: Brave <br> OS: Debian, Ubuntu |                                               |
+|  Archive                            | ✅ Functional                         | Browser: Brave <br> OS: Debian, Ubuntu |                                              |
+|  Snooze                             | ✅ Works somehow fine                         | Browser: Brave <br> OS: Debian, Ubuntu |But pick a date function needs to be reviewed as not working                                               |
+|  Copy                               | ✅ Works fine                         | Browser: Brave <br> OS: Debian, Ubuntu |                                               |
 
 ---
 
-## **JMAP/SMTP**  
-
-### **Verified**  
-
-#### **Identity**
-| Feature                    | Status   | Testing Environment             | Notes                                         |
-|----------------------------|----------|---------------------------------|-----------------------------------------------|
-|  Create Identity           | ✅ Works perfectly        | PC: Windows                       |                                               |
-|  Edit Identity             | ✅ Functional            | PC: Windows                       |                                               |
-|  Add aliases               | ✅ Functional            | PC: Windows                       |                                               |
-|  Delete aliases            | ✅ Functional            | PC: Windows                       |                                               |
-|  Delete Identity           | ✅ Fully operational     | PC: Windows                       |                                               |
-
-#### **Folders**
-| Feature                    | Status   | Testing Environment             | Notes                                         |
-|----------------------------|----------|---------------------------------|-----------------------------------------------|
-|  Create folder             | ✅ Works perfectly        | PC: Windows                       |                                               |
-|  Rename folder             | ✅ Functional            | PC: Windows                       |                                               |
-|  Delete folder             | ✅ Fully operational     | PC: Windows                       |                                               |
-
-#### **Emails**
-| Feature                    | Status   | Testing Environment             | Notes                                         |
-|----------------------------|----------|---------------------------------|-----------------------------------------------|
-|  Send email (if identity exists)  | ✅ Works perfectly        | PC: Windows                       |                                               |
-|  Save draft                | ✅ Functional            | PC: Windows                       |                                               |
-|  Receive emails            | ✅ Functional            | PC: Windows                       |                                               |
-|  Mark as read              | ✅ Works as expected     | PC: Windows                       |                                               |
-|  Forward email             | ❌ Not totally functional | PC: Windows                       | Concern: Forward email handling               |
-|  Attachment handling       | ❌ Not totally functional | PC: Windows                       | Concern: Attachment handling                  |
-|  Create folder             | ✅ Works as expected     | PC: Windows                       |                                               |
-|  Add to block list         | ✅ Functional            | PC: Windows                       |                                               |
-
-#### **Quota**
-| Feature                    | Status   | Testing Environment             | Notes                                         |
-|----------------------------|----------|---------------------------------|-----------------------------------------------|
-|  Add quota                 | ✅ Functional            | PC: Windows                       |                                               |
-|  Edit quota                | ✅ Functional            | PC: Windows                       |                                               |
-|  Quota in action           | ✅ Works as expected     | PC: Windows                       |                                               |
-
-#### **Block List**
-| Feature                    | Status   | Testing Environment             | Notes                                         |
-|----------------------------|----------|---------------------------------|-----------------------------------------------|
-|  Access to Block List page | ❌ Issue: 500 Internal Server Error | PC: Windows                       | Concern: Block list page error               |
-
-### **Concerns**
-- **Forward email**: Not totally functional.
-- **Attachment handling**: Not totally functional.
-- **Access to Block List page**: Returns a "500 Internal Server Error" in logs.
-
-### **Work Fine**
-- Create Identity
-- Edit Identity
-- Add aliases
-- Delete aliases
-- Delete Identity
-- Create folder
-- Rename folder
-- Delete folder
-- Send email (if identity exists)
-- Save draft
-- Receive emails
-- Mark as read
-- Forward email (partially functional)
-- Attachment handling (partially functional)
-- Create folder
-- Add to block list
-- Quota
+### **Profile Management**  
+| Feature                    | Status | Testing Environment             | Notes                                         |
+|----------------------------|--------|---------------------------------|-----------------------------------------------|
+|  Create a profile        | ✅ Works perfectly        | Browser: Brave <br> OS: Debian, Ubuntu |                                               |
+|  Update a profile        | ✅ Functional            | Browser: Brave <br> OS: Debian, Ubuntu |                                               |
+|  Delete a profile        | ✅ Fully operational     | Browser: Brave <br> OS: Debian, Ubuntu |                                               |
 
 ---
 
