@@ -1,2 +1,2 @@
-$${\color{red}Does not work}$$ for Garethp/php-ews#265
+$${\color{red}Does \space not \space work}$$ for Garethp/php-ews#265
 $${\color{green}Works}$$ for Garethp/php-ews#265
